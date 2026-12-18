@@ -9,7 +9,8 @@ DeepSeek Harness（DSH）插件：**鲸鱼女孩桌宠**。她住在 Web GUI 右
 
 ## 手机访问（可选）
 
-> 0.3.0 为联动开发分支，尚未发布；需要配套的 `@zyfgood/dsh-mobile` 0.2.0 开发分支。
+> 手机联动需要配套的 `@zyfgood/dsh-mobile`（0.2.0+）。两者在 npm 上的最新发布
+> 落后于本仓库；本地以 `file:` / `link:` 源码方式安装时以仓库为准。
 
 鲸鱼的右侧鳍里拿着一部小手机（需要 [`@zyfgood/dsh-mobile`](https://github.com/zyfgood/dsh-mobile)）：
 
@@ -109,6 +110,16 @@ dsh plugin --profile desktop add /path/to/dsh-whale-girl
 
 安装后打开（或刷新）DSH Web GUI 即可，无需重启 Host。卸载：
 `dsh plugin --profile desktop remove @zyfgood/dsh-whale-girl`。
+
+## DSH 版本兼容
+
+| DSH | 需要的 whale-girl | 说明 |
+| --- | --- | --- |
+| 0.2.x | ≤ 0.2.x | 旧世代路由围栏（`connection.requestRejection`）仍可用 |
+| 0.3.x | ≥ 0.3.2 | 0.3 把插件路由鉴权上收到宿主：webServer 在派发给插件 handler 前经 `webserver/authorize` 事件集中授权（loopback/可信域 + 登录态），`connection.requestRejection` 已移除。0.3.0/0.3.1 的自带围栏调用该 API 抛 TypeError 被吞，导致所有浏览器请求 403、桌宠不渲染；0.3.2 移除围栏（鉴权由宿主接管，语义不变）。 |
+
+> npm 渠道注意：npm 上最新为 0.3.0（仅 engines 修复），在 DSH 0.3 下会有上述
+> 403 问题；发布 0.3.2 前的 DSH 0.3 用户请用 Git/本地源码渠道安装。
 
 ---
 
